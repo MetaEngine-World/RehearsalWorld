@@ -1,0 +1,22 @@
+#pointworld .pw-gallery {width:min(100%,1280px);margin-inline:auto;color:var(--editor-ink,#15262d);}
+#pointworld .pw-figure {margin:0;}
+#pointworld .pw-stage {position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(10px,1.1vw,18px);background:#16252c;border:1px solid #87acb09c;box-shadow:0 0 0 3px #8bbcc812,0 0 24px #66abab28,0 12px 36px #12343e1a;}
+#pointworld .pw-stage video {width:100%;height:auto;display:block;aspect-ratio:1280/360;object-fit:contain;}
+#pointworld .pw-method {position:absolute;top:0;left:0;right:50%;padding:clamp(8px,1.3vw,19px);color:white;pointer-events:none;font:650 clamp(11px,1.16vw,18px)/1.2 'Archivo',system-ui,sans-serif;letter-spacing:-.02em;text-shadow:0 1px 3px #051523,0 0 9px #07161bc9;background:linear-gradient(180deg,#09191c86,transparent);}
+#pointworld .pw-refined {left:50%;right:0;}
+#pointworld .pw-stage::after {content:'';position:absolute;pointer-events:none;top:0;bottom:0;left:50%;width:1px;background:#c9e3df91;}
+#pointworld figcaption {padding:12px 2px 0;color:var(--editor-body,#435663);font-size:clamp(.88rem,1.2vw,1.02rem);line-height:1.48;}
+#pointworld .pw-rail-head {margin:clamp(15px,2vw,26px) 0 8px;display:flex;align-items:center;gap:12px;font-size:.8rem;font-weight:650;letter-spacing:.02em;}
+#pointworld .pw-counter {margin-left:auto;color:#547078;font-variant-numeric:tabular-nums;}
+#pointworld .pw-arrows {display:flex;gap:5px;}
+#pointworld .pw-arrows button {appearance:none;border:1px solid #b7c9cc;border-radius:50%;color:#294852;background:#f6fbfa;font:normal 1.22rem/1 system-ui;width:30px;height:30px;cursor:pointer;}
+#pointworld .pw-rail {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,13px);overflow-x:auto;padding:3px 3px 8px;scroll-snap-type:x proximity;}
+#pointworld .pw-tile {display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);gap:6px;background:transparent;border:0;padding:3px 3px 6px;border-radius:9px;text-align:left;font-family:inherit;font-weight:600;color:#475f69;cursor:pointer;scroll-snap-align:center;transition:background .2s ease;}
+#pointworld .pw-tile img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px #b0c4c8;}
+#pointworld .pw-tile span {padding:0 2px;font-family:inherit;font-size:clamp(.74rem,1.05vw,.93rem);line-height:1.27;}
+#pointworld .pw-tile[aria-pressed="true"] {background:#dcebe7;color:#123d3d;font-weight:700;}
+#pointworld .pw-tile[aria-pressed="true"] img {box-shadow:0 0 0 2px #2d736c;}
+#pointworld .pw-tile:hover {background:#e6efef;}
+#pointworld button:focus-visible {outline:2px solid #206fa0;outline-offset:1px;}
+@media(max-width:900px){#pointworld .pw-rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(114px,22%,160px);}}
+@media(max-width:640px){#pointworld .pw-stage video{aspect-ratio:640/720;}#pointworld .pw-method{left:0;right:0;top:0;padding:9px 12px;font-size:.82rem;}#pointworld .pw-refined{top:50%;}#pointworld .pw-stage::after{top:50%;right:0;left:0;bottom:auto;width:auto;height:1px;}#pointworld .pw-rail{grid-auto-columns:clamp(108px,34%,150px);}}

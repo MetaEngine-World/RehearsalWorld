@@ -1,0 +1,54 @@
+/* Paired views share a clock and one transport, drawn inside the picture. */
+:is(#geometry, #materials, #views) .media-toolbar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 8;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 17px 14px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 9px;
+  color: white;
+  background: linear-gradient(transparent, rgb(0 0 0 / 80%));
+  transition: opacity .15s;
+}
+:is(#geometry, #materials, #views) .media-toolbar[hidden] { display: none; }
+:is(#geometry, #materials, #views) .media-toolbar button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 31px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: white;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0;
+  cursor: pointer;
+}
+.media-toolbar button::before { content: ''; display: block; width: 13px; height: 14px; background: currentColor; }
+.media-toolbar :is(.play, .mat-play)::before { clip-path: polygon(18% 0, 100% 50%, 18% 100%); }
+.media-toolbar :is(.play, .mat-play)[aria-pressed="true"]::before { clip-path: polygon(0 0, 34% 0, 34% 100%, 0 100%, 0 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 0); }
+.media-toolbar :is(.full, .mat-full)::before { background: linear-gradient(white,white) left top/6px 2px, linear-gradient(white,white) left top/2px 6px, linear-gradient(white,white) right top/6px 2px, linear-gradient(white,white) right top/2px 6px, linear-gradient(white,white) left bottom/6px 2px, linear-gradient(white,white) left bottom/2px 6px, linear-gradient(white,white) right bottom/6px 2px, linear-gradient(white,white) right bottom/2px 6px; background-repeat: no-repeat; }
+:is(#geometry, #materials, #views) .media-toolbar output { font: 500 12px/1.2 SiteInter, sans-serif; font-variant-numeric: tabular-nums; color: white; white-space: nowrap; }
+:is(#geometry, #materials, #views) .media-toolbar input { position: static; flex: 1; min-width: 30px; width: auto; height: 16px; margin: 0; padding: 0; opacity: 1; accent-color: white; cursor: pointer; }
+.media-toolbar :focus-visible { outline: 2px solid white; outline-offset: 1px; }
+@media (hover: hover) {
+  .media-playing:not(:hover):not(:focus-within) > .media-toolbar { opacity: 0; pointer-events: none; }
+}
+#views .choice span, #views .choice small { display: block; text-align: left; }
+#views .choice small { margin-bottom: .25em; }
+#views .roam-frame .camera-path-map { bottom: max(var(--path-bottom, 2.6%), 52px); }
+.closing-gallery .closing-card-control { inset: auto auto .43rem .45rem; border: 0; border-radius: 0; background: transparent; }
+.closing-gallery .closing-card-name { padding-left: 2.4rem; padding-right: .6rem; }
+#top.opening .opening-controls { justify-content: flex-start; }
+#top.opening .opening-controls #opening-motion { order: -1; border: 0; border-radius: 0; background: transparent; }

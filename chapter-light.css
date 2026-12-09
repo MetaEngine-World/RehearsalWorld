@@ -1,0 +1,182 @@
+/* Editorial surfaces on the light chapters. Media overlays retain their own
+   dark palettes so labels remain readable throughout each recording. */
+.chapter[id], footer.end {
+  color-scheme: light;
+  --editor-ink: #17232e;
+  --editor-body: #40515f;
+  --editor-muted: #526474;
+  --editor-line: #ced6dd;
+  --editor-surface: #fff;
+  --editor-hover: #eaf0f5;
+  --editor-selected: #e0eaf5;
+  --editor-blue: #365d88;
+  --editor-teal: #286762;
+  --editor-warm: #815537;
+  --editor-focus: #205a93;
+  --paper: var(--editor-ink);
+  --body-ink: var(--editor-body);
+  --meta-ink: var(--editor-muted);
+  --muted-title: var(--editor-muted);
+  color: var(--editor-ink);
+}
+
+#project-film .exhibit-heading h2, :is(#geometry,#materials,#views) .exhibit-heading h2,
+#overview h2, #views .vg-heading h2, #method .method-heading h2,
+#method .rw-refine h3, #method .clip-notes h2, #examples .closing-title h2 {
+  color: var(--editor-ink);
+}
+.chapter .exhibit-label, #overview .index-label,
+#results .bench-kicker, #geometry .section-kicker, #examples .section-kicker {
+  color: var(--editor-blue);
+}
+#project-film .exhibit-heading p, :is(#geometry,#materials,#views) .exhibit-heading p,
+#overview .overview-copy p, #materials .study-heading p, #views .vg-heading p, #method .clip-notes header p,
+#method .clip-notes figcaption {
+  color: var(--editor-body);
+}
+#project-film .film-meta, #overview h2 span, #views .vg-heading h2 span {
+  color: var(--editor-muted);
+}
+#project-film .project-film, .chapter .spread-media .stage,
+.chapter .spread-media .roam-frame, .chapter .vg-frame,
+.chapter .closing-card, .chapter .clip-notes video {
+  border-color: #b8c4ce;
+}
+.chapter video { color-scheme: dark; }
+
+#overview .overview-copy p:first-child { color: #2c3e4d; }
+#overview .overview-copy strong, #project-film .io-plate strong { color: var(--editor-ink); }
+#overview .section-index, #overview .section-index a { border-color: var(--editor-line); }
+#overview .section-index a { color: var(--editor-ink); }
+#overview .section-index a:first-child { background: #edf1f6; }
+#overview .section-index a:is(:hover,:focus-visible) { background: #e1eaf2; }
+#overview .section-index span, #project-film .io-plate small { color: var(--editor-body); }
+#overview .section-index i { border-color: #698097; }
+#project-film .io-plate {
+  border-color: var(--editor-line);
+  background: linear-gradient(120deg, #fff, #eff3f7);
+}
+#project-film .io-plate .exhibit-label { color: var(--editor-muted); }
+#project-film .io-action, #project-film .io-observation img { border-color: var(--editor-line); }
+#project-film .io-core > div { background: #e9eff7; border-color: #bbcbdc; }
+#project-film .io-link { background: #8297ad; }
+#project-film .io-output i { background: #4779b1; }
+#project-film .io-output > div:last-child i { background: #40867d; }
+
+#materials .study-heading .section-kicker, #materials .study-heading h2 .heading-stem {
+  color: var(--editor-warm);
+}
+#materials .study-heading h2 .heading-tail, .chapter .study-heading p strong {
+  color: var(--editor-ink);
+}
+#views .vg-heading .section-kicker, #method .section-kicker { color: var(--editor-teal); }
+.chapter .section-kicker::before { background: currentColor; }
+.chapter .case-index, .chapter .film-caption, .chapter .roam-size,
+.chapter .experiment-controls .caseid { color: var(--editor-muted); }
+.chapter .case-name { color: var(--editor-ink); }
+.chapter .case-picker .choices, #examples .closing-rail {
+  scrollbar-color: #8495a4 #edf1f5;
+}
+.chapter .case-picker .choices, .chapter .case-picker .choice { border-color: var(--editor-line); }
+:is(#geometry,#materials,#views) .choice { border-color: var(--editor-line); background: var(--editor-surface); }
+.chapter .case-picker .choice span { color: var(--editor-body); }
+.chapter .case-picker .choice small { color: var(--editor-muted); }
+.chapter[id] .case-picker .choice:is(:hover,:focus-visible),
+:is(#geometry,#materials,#views) .choice:is(:hover,:focus-visible) { background: var(--editor-hover); }
+.chapter[id] .case-picker .choice[aria-pressed="true"],
+:is(#geometry,#materials,#views) .choice[aria-pressed="true"] {
+  border-color: #94abc2;
+  background: var(--editor-selected);
+}
+#materials .case-picker .choice[aria-pressed="true"] {
+  border-color: #c7b09c;
+  background: #f1eae3;
+}
+#views .case-picker .choice[aria-pressed="true"] {
+  border-color: #a0bcb6;
+  background: #e0eeea;
+}
+.chapter[id] .case-picker .choice:is([aria-pressed="true"],:hover,:focus-visible) span,
+.chapter[id] .case-picker .choice[aria-pressed="true"] small { color: var(--editor-ink); }
+.chapter[id] .case-picker .choice[aria-pressed="true"] .indicator { background: var(--editor-blue); }
+#materials.chapter .case-picker .choice[aria-pressed="true"] .indicator { background: var(--editor-warm); }
+#views.chapter .case-picker .choice[aria-pressed="true"] .indicator { background: var(--editor-teal); }
+.chapter .transport button, .chapter .rail-nav button, #examples .closing-motion,
+#method .clip-options button {
+  color: var(--editor-body);
+  background: var(--editor-surface);
+  border-color: #aebbc8;
+}
+.chapter .transport button:hover, .chapter .rail-nav button:hover:enabled,
+#examples .closing-motion:hover, #method .clip-options button:hover {
+  color: var(--editor-ink);
+  background: var(--editor-hover);
+}
+.chapter .transport input { accent-color: var(--editor-blue); }
+.chapter :is(.experiment,.roam-player):is(:fullscreen,.expanded) {
+  background: var(--chapter-paper, #f7f8fa);
+}
+#views .vg-inspector { background: var(--editor-surface); border-color: var(--editor-line); }
+#views .vg-inspector > summary { color: var(--editor-ink); }
+#views .vg-inspector > summary span { color: var(--editor-muted); }
+
+#method {
+  --method-line: var(--editor-line);
+  --method-copy: var(--editor-body);
+  --method-accent: var(--editor-teal);
+}
+#method .method-flow li { background: var(--editor-surface); --step-color: var(--editor-muted); }
+#method .method-flow li:nth-child(2) { --step-color: var(--editor-warm); }
+#method .method-flow li:nth-child(3) { --step-color: var(--editor-blue); }
+#method .method-flow li:nth-child(4) { --step-color: var(--editor-teal); }
+#method .method-flow li::after { background: #657e95; }
+#method .method-flow h3, #method .method-output, #method .method-edits strong,
+#method .rw-refine-steps dt { color: var(--editor-ink); }
+#method .method-edits a { background: #edf2f7; border-color: #7091b3; }
+#method .method-edits a:last-child { background: #eaf2f0; border-color: #649b91; }
+#method .method-edits a:is(:hover,:focus-visible) { background: #e0e9ef; }
+#method .rw-refine-kicker, #method .rw-refine h3 span { color: var(--editor-teal); }
+#method .rw-refine-kicker span, #method .rw-refine-fig-id, #method .clip-options small {
+  color: var(--editor-muted);
+}
+#method .rw-refine-intro, #method .rw-refine-steps dd,
+#method .rw-refine-figure figcaption { color: var(--editor-body); }
+#method .rw-refine-steps div { border-color: var(--editor-line); }
+#method .rw-refine-pair { background: var(--editor-line); border-color: var(--editor-line); }
+#method .rw-refine-pair p { background: #e9eef4; color: #344a60; }
+#method .rw-refine-pair div:last-child p { background: #deece8; color: #22564f; }
+#method .rw-refine-pair p b { opacity: 1; }
+#method .clip-options button[aria-pressed="true"] {
+  background: var(--editor-selected);
+  color: var(--editor-ink);
+  border-color: #8fa7c0;
+}
+
+#results .bench-card {
+  background: var(--editor-surface);
+  border-color: var(--editor-line);
+  color: var(--editor-ink);
+}
+#results .bench-dataset { color: var(--editor-blue); }
+#results .bench-description, #results .bench-card footer p,
+#results .bench-card tbody td { color: var(--editor-body); }
+#results .bench-card thead th, #results .bench-card footer a span { color: var(--editor-muted); }
+#results .bench-card :is(th,td,footer) { border-color: var(--editor-line); }
+#results .bench-card tbody th { color: var(--editor-ink); }
+#results .bench-card tr.own-method {
+  background: #e3ecf6;
+  box-shadow: inset 3px 0 #537eaa;
+}
+#results .bench-card tr.own-method > * { color: #233f5e; }
+#results .bench-card footer a { color: var(--editor-blue); border-color: #aabaca; }
+#results .bench-card footer a:hover { background: var(--editor-hover); border-color: #8099b1; }
+
+footer.end { color: var(--editor-muted); border-color: var(--editor-line); }
+footer.end a:hover { color: var(--editor-ink); }
+.chapter[id] :is(.section-index a,.method-edits a,.clip-options button,.case-picker .choice,
+  .transport button,.transport input,.rail-nav button,.vg-inspector summary,
+  .bench-card footer a,.closing-motion,.closing-card):focus-visible,
+footer.end a:focus-visible {
+  outline: 2px solid var(--editor-focus);
+  outline-offset: -2px;
+}

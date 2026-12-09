@@ -1,0 +1,104 @@
+
+:is(#geometry,#materials,#views) .study-heading { container-type: inline-size; }
+:is(#geometry,#materials,#views) .study-heading h2 {
+  font-size: clamp(1.15rem, 10cqw, 2.85rem);
+  text-wrap: initial;
+}
+:is(#geometry,#materials,#views) .study-heading h2 :is(.heading-stem,.heading-tail) {
+  display: block;
+  white-space: nowrap;
+}
+:is(#geometry,#materials,#views) .study-heading h2 .heading-tail { color: #f7f7f6; }
+
+.study.method-section {
+  --method-line: #37434f;
+  --method-copy: #b7c0cc;
+  --method-accent: #afd5cf;
+  scroll-margin-top: 5rem;
+}
+.method-heading { max-width: 52rem; margin-bottom: clamp(24px, 3.5vw, 48px); }
+.method-heading h2 {
+  margin: .55em 0 .45em;
+  font: 600 clamp(2rem, 4.4vw, 4.45rem)/1.04 SiteInter, Arial, sans-serif;
+  letter-spacing: -.057em;
+  color: #f1f3f7;
+}
+.method-heading h2 span { color: var(--method-accent); }
+.method-heading p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--method-copy);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.6;
+}
+.method-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.method-flow li {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  padding: clamp(14px, 1.75vw, 25px);
+  border: 1px solid var(--method-line);
+  border-top: 2px solid var(--step-color, #75869a);
+  border-radius: 12px;
+  background: #171b22;
+}
+.method-flow li:nth-child(2) { --step-color: #e7a472; }
+.method-flow li:nth-child(3) { --step-color: #9ab5df; }
+.method-flow li:nth-child(4) { --step-color: #afd5cf; }
+.method-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 22px;
+  height: 10px;
+  transform: translateY(-50%);
+  background: #82919f;
+  clip-path: polygon(0 44%, 70% 44%, 70% 0, 100% 50%, 70% 100%, 70% 56%, 0 56%);
+}
+.method-stage {
+  color: var(--step-color, #b8c7db);
+  font: 600 .78rem/1.4 ui-monospace, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.method-flow h3 { margin: .55rem 0 .45rem; color: #edf1f6; font-size: clamp(1.05rem, 1.55vw, 1.38rem); line-height: 1.2; }
+.method-flow p { margin: 0 0 1.25rem; color: var(--method-copy); font-size: .94rem; line-height: 1.5; }
+.method-output { margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--method-line); color: #e2e9ef; font-size: .84rem; font-weight: 570; }
+.method-edits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; margin: 18px 0 clamp(24px, 4vw, 55px); }
+.method-edits a { display: grid; gap: .3rem; padding: .85rem 1rem; border-left: 2px solid #8197ba; background: #171b22; }
+.method-edits a:last-child { border-left-color: #86b6ad; }
+.method-edits a:hover { background: #202834; }
+.method-edits a strong { color: #e1eaf5; font-size: .94rem; }
+.method-edits a span { color: var(--method-copy); font-size: .91rem; line-height: 1.45; }
+.method-section .rw-refine { width: 100%; margin: clamp(38px, 5.8vw, 92px) 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.method-section .rw-refine h3 {
+  font-size: clamp(1.75rem, 3.1vw, 3.3rem);
+  letter-spacing: -.046em;
+  line-height: 1.04;
+  margin: 0 0 1.2rem;
+  font-weight: 640;
+  color: #f3f4f9;
+}
+.method-section .rw-refine h3 span { color: #b3c8c8; }
+.method-clip { max-width: 960px; margin: clamp(22px, 3vw, 40px) auto 0; }
+.method-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border: 1px solid var(--method-line); border-radius: 12px; background: #0a0b0e; }
+.method-clip figcaption { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .75rem; color: var(--method-copy); font-size: .9rem; line-height: 1.45; }
+.method-clip figcaption strong { color: #e1e8ee; }
+@media (max-width: 980px) and (min-width: 601px) {
+  .method-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-flow li:nth-child(2)::after { display: none; }
+}
+@media (max-width: 600px) {
+  .method-flow, .method-edits { grid-template-columns: minmax(0, 1fr); }
+  .method-flow li:not(:last-child)::after { top: 100%; left: 50%; transform: translate(-50%, 6px) rotate(90deg); }
+}
+

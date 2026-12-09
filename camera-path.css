@@ -1,0 +1,19 @@
+.camera-path-map {
+  position: absolute;
+  left: var(--path-left, 2%);
+  bottom: var(--path-bottom, 2.6%);
+  z-index: 3;
+  width: clamp(124px, calc(var(--path-frame-width, 100%) * .29), 430px);
+  height: auto;
+  aspect-ratio: 292 / 128;
+  display: block;
+  border: 1px solid rgba(200, 220, 245, .38);
+  border-radius: 6px;
+  background: linear-gradient(150deg, rgba(10, 17, 24, .72), rgba(6, 13, 21, .84));
+  box-shadow: 0 2px 10px rgba(2, 10, 18, .24);
+  pointer-events: none;
+}
+.camera-path-map[hidden] { display: none; }
+@media (max-width: 600px) {
+  .camera-path-map { width: calc(var(--path-frame-width, 100%) * .35); min-width: 104px; border-radius: 4px; }
+}

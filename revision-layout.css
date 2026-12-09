@@ -1,0 +1,36 @@
+/* Vary the material case study without changing the reading order on phones. */
+@media(min-width:901px){
+ #materials.study.editorial-section .spread{grid-template-columns:minmax(0,1.88fr) minmax(240px,.82fr);grid-template-areas:'media text' 'media picker'}
+}
+#materials.study.editorial-section{--tint:209,187,170}
+#materials .study-heading .section-kicker{color:#d1bbaa}
+.gallery>.shade{background:linear-gradient(180deg,#090b0f9c,transparent 15%,transparent 83%,#0a0c1080),radial-gradient(ellipse 36% 29% at center,#0b0e159c,#0b0e1560 50%,transparent 96%)}
+.hero .intro h1,.hero .intro h1 em{text-shadow:0 1px 9px #090b10a6}
+@media(max-width:700px){.gallery>.shade{background:linear-gradient(180deg,#090b0f88,transparent 18%,transparent 83%,#0a0c1088),radial-gradient(ellipse 68% 24% at center,#0a0c129e,transparent 98%)}}
+.contribution-index{min-width:0;display:block;border-top:1px solid #38404c}
+.contribution-index a{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(16px,2vw,32px);padding:clamp(15px,1.6vw,26px) 8px;border-bottom:1px solid #313844;line-height:1.48;color:#b3bdcb;overflow-wrap:break-word}
+.contribution-index a:focus-visible,.contribution-index a:hover{background:#1c2028}
+.contribution-index strong{color:#e5eaf1;font-weight:600;line-height:1.3;letter-spacing:-.025em}
+.contribution-index span{font-size:.98rem}
+.overview-jumps{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;color:#adb9cb;margin-top:1.15rem;font-size:.87rem}
+.overview-jumps a{text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#505c6b}
+.study .comparison-note{display:block;margin-top:.85em;color:#99a7bb;font-size:.89em}
+.clip-notes{max-width:1050px;margin-inline:auto}
+.clip-notes header{padding-bottom:20px}
+.clip-notes h2{font:610 clamp(1.65rem,3.1vw,3.2rem)/1.12 SiteInter,Arial,sans-serif;letter-spacing:-.049em;margin:.42em 0 .25em}
+.clip-notes header p,.clip-notes figcaption{color:#b3bdc9;line-height:1.5;margin:0}
+.clip-notes figure{margin:0}.clip-notes video{width:100%;height:auto;aspect-ratio:16/9;border:1px solid #ffffff28;border-radius:12px;background:#101217;display:block}
+.clip-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:14px}
+.clip-options button{padding:12px 14px;border:1px solid #383e49;border-radius:8px;background:#191c23;color:#b5bfce;text-align:left;line-height:1.25;display:flex;align-items:center;gap:.8em;font-size:1rem;font-weight:550}
+.clip-options small{color:#91a1b9;font:500 .8rem/1 SiteInter,sans-serif;font-variant-numeric:tabular-nums}
+.clip-options button[aria-pressed=true]{border-color:#869ab4;background:#27303c;color:#f1f5f9}
+.clip-notes figcaption{padding-top:12px;font-size:.96rem}
+@media(max-width:700px){.clip-options{gap:5px}.clip-options button{display:block;font-size:.84rem;padding:9px}.clip-options small{display:block;margin-bottom:6px}.contribution-index span{font-size:.92rem}.contribution-index a{grid-template-columns:minmax(90px,.68fr) minmax(0,1.32fr);gap:12px}}
+/* Both first-frame poster and H.264 carry the same compact exposure adjustment. */
+#gallery > .shade{display:none}
+.research-overview .overview-columns{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+.research-overview .overview-copy{max-width:55ch}
+#method .method-chapters{margin:clamp(38px,5.8vw,92px) auto 0}
+#method .clip-notes{max-width:1152px}
+@media(max-width:760px){.research-overview .overview-columns{grid-template-columns:1fr}}
+@supports(-webkit-text-stroke:1px #a9ccff){.hero .intro h1 em{text-shadow:0 0 .12em #70a9fc45}}

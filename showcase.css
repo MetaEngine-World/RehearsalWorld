@@ -1,0 +1,137 @@
+.intro p strong { color: #e7efff; font-weight: 700; white-space: nowrap; }
+@supports (-webkit-text-stroke: 1px #a9ccff) {
+  .intro h1 em {
+    color: #93bcff16;
+    -webkit-text-stroke: .018em #a9ccff;
+    text-shadow: 0 0 .24em #70a9fc61, 0 0 .48em #478dfe36;
+  }
+}
+
+.feature-film header, .feature-film figure { width: 100%; }
+.feature-film header { margin-bottom: 1.1rem; }
+.feature-film header h2 { margin: 0 0 .4rem; font-size: clamp(1.65rem, 2.65vw, 2.85rem); }
+.feature-film header p {
+  margin: 0;
+  max-width: 79ch;
+  color: #b7c0cd;
+  font-size: clamp(.96rem, 1.15vw, 1.12rem);
+  line-height: 1.55;
+}
+.feature-film .project-film {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  max-width: none;
+  margin: 0;
+  border-radius: clamp(5px, .8vw, 12px);
+  background: #0a0b0e;
+}
+@media (min-width: 901px) {
+  .editorial-section:is(#geometry, #materials, #views) .spread {
+    grid-template-columns: minmax(244px, .66fr) minmax(0, 2.05fr);
+    column-gap: clamp(25px, 3.1vw, 55px);
+  }
+}
+.method-clip { max-width: 1152px; }
+.study-heading p strong { color: #e6edf8; font-weight: 640; }
+
+.research-overview h2 { margin-bottom: clamp(26px, 4vw, 64px); }
+.overview-columns { grid-template-columns: minmax(0, 1.26fr) minmax(0, .74fr); gap: clamp(32px, 6vw, 100px); }
+.overview-copy p { max-width: 60ch; }
+.overview-copy p strong { color: #f0f4fa; }
+.overview-results { margin: 0; }
+.overview-results div {
+  display: grid;
+  grid-template-columns: minmax(115px, .72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: 13px;
+  padding: .9rem 0;
+  border-top: 1px solid #394350;
+}
+.overview-results div:last-child { border-bottom: 1px solid #394350; }
+.overview-results dt { grid-column: 2; grid-row: 1; color: #bbc4d1; font-size: .89rem; line-height: 1.42; }
+.overview-results dd {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  white-space: nowrap;
+  color: #b3ceff;
+  font-size: clamp(1.45rem, 2.45vw, 2.7rem);
+  font-weight: 660;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.study.closing-gallery {
+  width: min(calc(100% - 28px), 1760px);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(35px, 4.4vw, 70px) 0 0;
+}
+.closing-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: clamp(15px, 2.3vw, 33px); }
+.closing-gallery h2 { margin: 0; font: 600 clamp(1.55rem, 2.7vw, 3rem)/1.08 SiteInter, Arial, sans-serif; letter-spacing: -.048em; color: #f3f5f9; }
+.closing-motion { border: 1px solid #414b5b; border-radius: 6px; background: #1a2029; color: #e4ebf4; padding: .34rem .6rem; font-size: .78rem; white-space: nowrap; }
+.closing-motion:hover { background: #293344; }
+.closing-row + .closing-row { margin-top: clamp(7px, .9vw, 14px); }
+.closing-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max(218px, 21%);
+  gap: clamp(7px, .85vw, 14px);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #56647a #161a20;
+}
+.closing-gallery.is-drifting .closing-rail { scrollbar-width: none; }
+.closing-rail li { min-width: 0; }
+.closing-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #151a22;
+  border: 1px solid #445166;
+  border-radius: 8px;
+  padding: 0;
+  text-align: start;
+}
+.closing-card:hover, .closing-card:focus-visible { border-color: #a9bbd4; }
+.closing-card video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.closing-card-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1rem 2.5rem .48rem .6rem;
+  background: linear-gradient(transparent, #080a10d9);
+  color: #fff;
+  font-size: .81rem;
+  font-weight: 570;
+  line-height: 1.25;
+}
+.closing-card-control {
+  position: absolute;
+  inset: auto .53rem .43rem auto;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid #ffffff45;
+  border-radius: 50%;
+  background: #10131ac9;
+  color: #fff;
+  font-size: .68rem;
+}
+@media (max-width: 760px) {
+  .overview-columns { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .overview-results dd { font-size: clamp(1.7rem, 5.5vw, 2.4rem); }
+}
+@media (max-width: 700px) {
+  .feature-film header { margin-bottom: .75rem; }
+  .closing-rail { grid-auto-columns: max(160px, 53%); }
+}
+

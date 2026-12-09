@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#0c0b12" name="theme-color"/><meta content="An editable robot world model that refines 3D interaction trajectories and uses their projections to condition video generation." name="description"/>
+<title>RehearsalWorld | Rehearse in 3D, Render in 2D</title><link href="immersive.css?v=5e90116f19" rel="stylesheet"/><link href="camera-path.css" rel="stylesheet"/><link href="film-views.css?v=f985200678" rel="stylesheet"/><script defer="" src="immersive.js?v=1ebb9e30f9"></script><script defer="" src="camera-path.js"></script><script defer="" src="camera-takes.js?v=50ce17453f"></script><link href="camera-editions.css?v=e63991deee" rel="stylesheet"/><script defer="" src="camera-gallery.js?v=8acfdf5af4"></script><link href="editorial.css?v=2fe42a258b" rel="stylesheet"/><script defer="" src="editorial.js?v=b445d9f365"></script><link href="benchmarks.css?v=benchmark-1" rel="stylesheet"/><link href="polish.css?v=87087f6efe" rel="stylesheet"/><link href="atlas.css?v=14" rel="stylesheet"/><link href="refinement.css?v=14" rel="stylesheet"/><script defer="" src="motion-detail.js?v=15"></script><link href="method.css?v=396e43e003" rel="stylesheet"/><link href="showcase.css?v=4905848246" rel="stylesheet"/><script defer="" src="showcase.js?v=954bdef0e1"></script><link href="revision-layout.css?v=839c73dd53" rel="stylesheet"/><link href="presentation.css?v=1739ce1a85" rel="stylesheet"/><script defer="" src="scene-strip.js?v=fb46381081"></script><link href="chapter-light.css?v=5220ff0226" rel="stylesheet"/>
+<link rel="stylesheet" href="opening.css?v=82263f91a3"/>
+<link rel="stylesheet" href="exhibits.css?v=e96145f8ff"/><script defer src="pointworld.js?v=bf6c2d33c9"></script><link rel="stylesheet" href="pointworld-rail.css?v=8b428ca961"><link rel="stylesheet" href="material-dual.css?v=b84443feb0"><link rel="stylesheet" href="hero-research.css?v=c48a85a0fe"><script defer src="material-dual.js?v=95cd134b15"></script><link rel="stylesheet" href="media-toolbar.css?v=1"></head><body>
+<main><section id="top" class="opening" aria-labelledby="title">
+<div class="opening-film" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="hero-portrait.webp?v=e830256dc8"><img fetchpriority="high" src="hero-wide.webp?v=83c4d3fa3b" alt=""></picture><video aria-hidden="true" id="montage" autoplay muted playsinline loop preload="auto">
+<source media="(max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)" src="hero-portrait.mp4?v=8914470c7a" type="video/mp4">
+<source media="(min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)" src="hero-wide.mp4?v=8c56074619" type="video/mp4">
+</video></div>
+<div class="hero-scenes" aria-label="Scenes in the background"><span>Lift a striped towel</span><span>Lift a detergent carton</span><span>Lift a dark garment</span><span>Handle a clear bin</span><span>Lift a checked quilt</span><span>Lift a printed tote</span></div>
+<nav aria-label="Project sections"><a class="opening-brand" href="#top">Rehearsal<span>World</span></a><div class="nav-links"><a href="#geometry">Generation</a><a href="#pointworld">Comparisons</a><a href="#materials">Materials</a><a href="#views">Views</a></div></nav>
+<article><h1 id="title">Rehearsal<span>World</span></h1><div class="opening-rule" aria-hidden="true"></div><h2>Rehearse in 3D, Render in 2D</h2><div class="opening-byline"><ul aria-label="Authors in paper order"><li>Guangyu Liu<sup>1</sup></li><li>Hanzhang Wang<sup>2</sup></li><li>Huijia Zhang<sup>2</sup></li><li>Hanbei Zhan<sup>3</sup></li><li>Linjie Hu<sup>2</sup></li><li>Bin Xiao<sup>2</sup></li><li>Xuan Zhou<sup>2</sup></li><li>Dong Zhang<sup>2</sup></li><li>Hanwei Liu<sup>2<span class="opening-mail" title="Corresponding author"><svg aria-hidden="true" fill="none" viewbox="0 0 16 12"><rect height="10" rx="1.4" width="14" x="1" y="1"></rect><path d="m2 2 6 4.5L14 2"></path></svg><span class="opening-sr">, corresponding author</span></span></sup></li></ul><div class="opening-institutions"><span><sup>1</sup> Tongji University</span><span><sup>2</sup> Huawei Technologies Ltd.</span><span><sup>3</sup> Zhejiang University</span></div></div><div class="hero-actions"><a class="watch-film" href="#project-film"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5.5 3.5 8 5.5-8 5.5z"/></svg>Watch overview</a><a href="https://arxiv.org/pdf/2611.34288" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.2h6.7l3.3 3.5v10H4z M10.5 2.5v3.7h3.3 M6.8 9h4.8 M6.8 12h4.2"/></svg>Paper</a><a href="https://arxiv.org/abs/2611.34288" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.2h6.7l3.3 3.5v10H4z M10.5 2.5v3.7h3.3 M6.8 9h4.8 M6.8 12h4.2"/></svg>arXiv</a><span class="unavailable-code" aria-disabled="true" title="Public repository link unavailable"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5.2 5.2-3.5 3.8 3.5 3.8 M12.8 5.2l3.5 3.8-3.5 3.8 M10.5 3.5l-3 11"/></svg>Code</span></div></article>
+<footer class="opening-controls"><span id="opening-phase">3D interaction rehearsal</span><button type="button" id="opening-motion" aria-label="Play background" aria-pressed="false"><svg class="pause" viewBox="0 0 16 16"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button></footer></section>
+<section class="grasp-summary" aria-label="Grasp stability on DROID" aria-describedby="grasp-summary-context">
+<dl><div><dt>Deformable objects</dt><dd>83.8<small>%</small></dd></div><div><dt>Articulated objects</dt><dd>78.6<small>%</small></dd></div><div><dt>Rigid objects</dt><dd>84.1<small>%</small></dd></div></dl>
+<p id="grasp-summary-context">Reduction in mean gripper-relative offset vs. PointWorld on DROID · <a href="#grasp-stability">Table 1</a></p>
+</section>
+<section aria-labelledby="overview-title" class="research-overview chapter" id="overview">
+<header><span class="index-label">Overview</span>
+<h2 id="overview-title"><span>Physical constraints in 3D.</span><br/>Video prediction in 2D.</h2>
+</header>
+<div class="overview-columns">
+<div class="overview-copy"><p>A predicted gripper trajectory can be accurate even when the object slips from the fingers. RehearsalWorld refines the predicted motion of scene points in 3D, where contact and structural constraints can be imposed explicitly.</p><p>Given an initial RGB-D observation and subsequent robot actions, the model generates an interaction video from the refined motion. The same representation supports edits to material response and camera viewpoint.</p></div>
+<div class="overview-directory"><nav aria-label="Explore the research" class="section-index"><a href="#refinement"><b>Grasp-constrained motion</b><span>How object structure and gripper contact refine the 3D motion forecast.</span><i aria-hidden="true"></i></a><a href="#geometry"><b>Video generation</b><span>How projections of the rehearsed scene guide RGB synthesis.</span><i aria-hidden="true"></i></a><a href="#materials"><b>Material editing</b><span>How rigid and compliant objects respond to the same grasp.</span><i aria-hidden="true"></i></a><a href="#views"><b>Viewpoint editing</b><span>How a new camera path changes what is visible while the 3D motion stays fixed.</span><i aria-hidden="true"></i></a><a href="#method"><b>Method</b><span>The four stages from an RGB-D observation to a predicted interaction.</span><i aria-hidden="true"></i></a><a href="#results"><b>Quantitative evaluation</b><span>Grasp stability, motion error and visual quality on the evaluation sets.</span><i aria-hidden="true"></i></a></nav></div>
+</div></section>
+<section aria-labelledby="film-title" class="study editorial-section feature-film chapter" id="project-film"><header class="exhibit-heading"><span class="exhibit-label">Project film</span><h2 id="film-title">Action-conditioned video prediction<span>From one RGB-D observation.</span></h2><p>RehearsalWorld predicts how objects respond to robot actions by refining their motion in 3D under grasp and material constraints. The resulting trajectories guide video generation and allow material response and camera viewpoint to be edited independently.</p></header>
+<figure><video aria-label="RehearsalWorld project film: white rope" class="project-film" controls="" muted="" height="1080" playsinline="" poster="media/films/rope-full/cover.webp?cut=70" preload="none" src="media/films/rope-full.mp4?cut=70" width="1920"><track kind="chapters" src="media/films/rope-full/chapters.vtt?cut=62" srclang="en" label="Film chapters" default/><a href="media/films/rope-full.mp4?cut=70">Watch the project film</a></video></figure>
+<div aria-label="RehearsalWorld inputs, editable controls and outputs" class="io-plate" role="group">
+<div class="io-input"><span class="exhibit-label">Inputs</span><div class="io-observation"><img alt="White rope and gripper in the initial observation" height="81" decoding="async" src="film-room/media/rope-observation.webp" width="144"/><div><strong>Initial observation</strong><small>One calibrated RGB-D frame</small></div></div><div class="io-action"><strong>Robot actions</strong><small>Commanded joint configurations over time</small></div></div>
+<div class="io-core"><span aria-hidden="true" class="io-link"></span><div><span class="exhibit-label">World model</span><strong>RehearsalWorld</strong></div><span aria-hidden="true" class="io-link"></span></div>
+<div class="io-edits"><span class="exhibit-label">Editable controls</span>
+<a href="#materials"><strong>Material response</strong><small>Change how the object bends under the same grasp.</small></a>
+<a href="#views"><strong>Camera viewpoint</strong><small>Move the camera around the rehearsed 3D motion.</small></a>
+</div><div class="io-output"><span class="exhibit-label">Outputs</span><div><i aria-hidden="true"></i><strong>3D interaction trajectories</strong><small>Object motion refined under grasp and structural constraints</small></div><div><i aria-hidden="true"></i><strong>Predicted RGB video</strong><small>Future frames along a specified camera path</small></div></div></div></section>
+<section aria-labelledby="geometry-title" class="study editorial-section chapter" id="geometry"><header class="exhibit-heading"><span class="exhibit-label">Video generation</span><h2 id="geometry-title">From 3D rehearsal<span>to 2D video.</span></h2><p>Colored trajectories trace the motion of individual object points. Drag the divider to compare the 3D prediction with the generated RGB frames at the same instant and viewpoint.</p></header>
+<div class="experiment spread scene-exhibit" data-group="geometry">
+<script class="case-data" type="application/json">[{"id":"G007","name":"Striped bath towel","left":"selected/G007/geometry.mp4?v=round2hd","right":"selected/G007/rgb.mp4","thumb":"selected/G007/thumb.webp"},{"id":"G048","name":"Detergent carton","left":"selected/G048/geometry.mp4?v=round2hd","right":"selected/G048/rgb.mp4","thumb":"selected/G048/thumb.webp"},{"id":"G039","name":"Printed tote bag","left":"selected/G039/geometry.mp4?v=round2hd","right":"selected/G039/rgb.mp4","thumb":"selected/G039/thumb.webp"},{"id":"G002","name":"Clear storage bin","left":"selected/G002/geometry.mp4?v=round2hd","right":"selected/G002/rgb.mp4","thumb":"selected/G002/thumb.webp"},{"id":"G046","name":"Green sofa throw","left":"selected/G046/geometry.mp4?v=round2hd","right":"selected/G046/rgb.mp4","thumb":"selected/G046/thumb.webp"},{"id":"G009","name":"Blue handkerchief","left":"selected/G009/geometry.mp4?v=round2hd","right":"selected/G009/rgb.mp4","thumb":"selected/G009/thumb.webp"},{"id":"G010","name":"Dark garment on a round table","left":"selected/G010/geometry.mp4?v=round2hd","right":"selected/G010/rgb.mp4","thumb":"selected/G010/thumb.webp"},{"id":"G019","name":"Charcoal fabric","left":"selected/G019/geometry.mp4?v=round2hd","right":"selected/G019/rgb.mp4","thumb":"selected/G019/thumb.webp"},{"id":"G024","name":"Black cylindrical container","left":"selected/G024/geometry.mp4?v=round2hd","right":"selected/G024/rgb.mp4","thumb":"selected/G024/thumb.webp"},{"id":"G029","name":"Folded sofa blanket","left":"selected/G029/geometry.mp4?v=round2hd","right":"selected/G029/rgb.mp4","thumb":"selected/G029/thumb.webp"},{"id":"G031","name":"Navy fabric","left":"selected/G031/geometry.mp4?v=round2hd","right":"selected/G031/rgb.mp4","thumb":"selected/G031/thumb.webp"},{"id":"G042","name":"Light gray garment","left":"selected/G042/geometry.mp4?v=round2hd","right":"selected/G042/rgb.mp4","thumb":"selected/G042/thumb.webp"},{"id":"G047","name":"Green cushion","left":"selected/G047/geometry.mp4?v=round2hd","right":"selected/G047/rgb.mp4","thumb":"selected/G047/thumb.webp"},{"id":"G050","name":"Cloth by a window","left":"selected/G050/geometry.mp4?v=round2hd","right":"selected/G050/rgb.mp4","thumb":"selected/G050/thumb.webp"}]</script>
+<noscript><p><a href="selected/G007/geometry.mp4?v=round2hd">3D rehearsal</a> · <a href="selected/G007/rgb.mp4">Generated RGB</a></p></noscript>
+<div class="spread-media"><div class="stage">
+<video class="right" loop="" muted="" playsinline="" poster="selected/G007/rgb.webp" preload="none"></video>
+<video class="left" loop="" muted="" playsinline="" poster="selected/G007/geometry.webp" preload="none"></video>
+<div class="stage-titles"><span>Projected 3D trajectories</span><span>Generated RGB</span></div>
+<div aria-hidden="true" class="divider"><i>‹ ›</i></div>
+<input aria-label="Reveal more of the 3D rehearsal view" class="comparison" max="100" min="0" type="range" value="50"/>
+<div class="transport media-toolbar">
+<button aria-label="Play comparison" class="play" type="button">Play</button>
+<output class="media-clock">0:00</output><input aria-label="Playback position" class="time" max="1000" min="0" type="range" value="0"/>
+<button aria-label="Enter fullscreen" class="full" type="button">Full screen</button>
+</div></div><div class="experiment-controls">
+<p aria-live="polite"><span class="caseid">01</span><strong class="case-name">Striped bath towel</strong></p>
+
+</div></div><div class="case-picker"><div class="case-count"><span class="">Scene index</span><span class="case-index">01 / 14</span><div aria-label="Browse the scene list" class="rail-nav"><button aria-label="Scroll to earlier scenes" data-dir="-1" type="button">‹</button><button aria-label="Scroll to later scenes" data-dir="1" type="button">›</button></div></div><div aria-label="Select an example" class="choices" role="group"><button aria-pressed="true" class="choice" data-id="G007" type="button"><img alt="" height="288" loading="lazy" src="selected/G007/thumb.webp" width="512"/><span><small>01</small>Striped bath towel</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G048" type="button"><img alt="" height="288" loading="lazy" src="selected/G048/thumb.webp" width="512"/><span><small>02</small>Detergent carton</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G039" type="button"><img alt="" height="288" loading="lazy" src="selected/G039/thumb.webp" width="512"/><span><small>03</small>Printed tote bag</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G002" type="button"><img alt="" height="288" loading="lazy" src="selected/G002/thumb.webp" width="512"/><span><small>04</small>Clear storage bin</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G046" type="button"><img alt="" height="288" loading="lazy" src="selected/G046/thumb.webp" width="512"/><span><small>05</small>Green sofa throw</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G009" type="button"><img alt="" height="288" loading="lazy" src="selected/G009/thumb.webp" width="512"/><span><small>06</small>Blue handkerchief</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G010" type="button"><img alt="" height="288" loading="lazy" src="selected/G010/thumb.webp" width="512"/><span><small>07</small>Dark garment on a round table</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G019" type="button"><img alt="" height="288" loading="lazy" src="selected/G019/thumb.webp" width="512"/><span><small>08</small>Charcoal fabric</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G024" type="button"><img alt="" height="288" loading="lazy" src="selected/G024/thumb.webp" width="512"/><span><small>09</small>Black cylindrical container</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G029" type="button"><img alt="" height="288" loading="lazy" src="selected/G029/thumb.webp" width="512"/><span><small>10</small>Folded sofa blanket</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G031" type="button"><img alt="" height="288" loading="lazy" src="selected/G031/thumb.webp" width="512"/><span><small>11</small>Navy fabric</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G042" type="button"><img alt="" height="288" loading="lazy" src="selected/G042/thumb.webp" width="512"/><span><small>12</small>Light gray garment</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G047" type="button"><img alt="" height="288" loading="lazy" src="selected/G047/thumb.webp" width="512"/><span><small>13</small>Green cushion</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-id="G050" type="button"><img alt="" height="288" loading="lazy" src="selected/G050/thumb.webp" width="512"/><span><small>14</small>Cloth by a window</span><i aria-hidden="true" class="indicator"></i></button></div></div></div>
+</section>
+<section id="pointworld" class="study editorial-section chapter" aria-labelledby="pw-title">
+<header class="exhibit-heading"><span class="exhibit-label">3D motion comparison</span><h2 id="pw-title">PointWorld and RehearsalWorld</h2><p>Each pair shows a 3D point-cloud rollout from the same fixed camera. PointWorld predicts how scene points move under the robot actions. RehearsalWorld refines that motion using grasp and structural constraints.</p></header>
+<div class="pw-gallery">
+<figure class="pw-figure"><div class="pw-stage">
+<video controls playsinline muted loop preload="none" aria-label="Workbench grasp, synchronized 3D comparison" width="1280" height="360" poster="media/pw-3d/review066-wide.webp"><source media="(max-width: 640px)" src="media/pw-3d/review066-tall.mp4" type="video/mp4"><source src="media/pw-3d/review066-wide.mp4" type="video/mp4"><a href="media/pw-3d/review066-wide.mp4">Open the comparison film</a></video>
+<div class="pw-method pw-baseline">PointWorld</div><div class="pw-method pw-refined">RehearsalWorld</div></div>
+<figcaption aria-live="polite">Compare the gripper and the objects along the front of the workbench.</figcaption></figure>
+<div class="pw-rail-head"><span>Comparison scenes</span><span class="pw-counter" aria-hidden="true">01 / 05</span>
+<div class="pw-arrows"><button type="button" data-step="-1" aria-label="Previous comparison scene">‹</button><button type="button" data-step="1" aria-label="Next comparison scene">›</button></div></div>
+<div class="pw-rail" role="group" aria-label="Choose a comparison scene">
+<button type="button" class="pw-tile" data-key="review066" data-note="Compare the gripper and the objects along the front of the workbench." aria-pressed="true"><img src="media/pw-3d/review066-thumb.webp" width="336" height="189" loading="lazy" alt=""><span>Workbench grasp</span></button>
+<button type="button" class="pw-tile" data-key="review187" data-note="Follow the end of the striped textile as the gripper lifts it from the tabletop." aria-pressed="false"><img src="media/pw-3d/review187-thumb.webp" width="336" height="189" loading="lazy" alt=""><span>Striped textile</span></button>
+<button type="button" class="pw-tile" data-key="review289" data-note="The gripper manipulates a small fabric bundle beside a plate." aria-pressed="false"><img src="media/pw-3d/review289-thumb.webp" width="336" height="189" loading="lazy" alt=""><span>Fabric beside a plate</span></button>
+<button type="button" class="pw-tile" data-key="review358" data-note="Follow the white cloth against the plaid bedding as the gripper moves." aria-pressed="false"><img src="media/pw-3d/review358-thumb.webp" width="336" height="189" loading="lazy" alt=""><span>Cloth on a bed</span></button>
+<button type="button" class="pw-tile" data-key="review103-grasp" data-media-root="media/rope-comparison/" data-note="The gripper lifts one end of the rope. The RehearsalWorld rollout constrains the other end at the channel." aria-pressed="false"><img src="media/rope-comparison/review103-grasp-thumb.webp" width="336" height="189" loading="lazy" alt=""><span>Cable and channel</span></button>
+</div>
+</div></section>
+<section aria-labelledby="materials-title" class="study editorial-section chapter" id="materials"><header class="exhibit-heading"><span class="exhibit-label">Material editing</span><h2 id="materials-title">Material-conditioned <span>dynamics.</span></h2><p>Compare rigid and soft-body dynamics under the same robot action. Move either divider to see the projected 3D motion and its corresponding generated video.</p></header>
+<div class="material-dual scene-exhibit spread">
+<script class="mat-data" type="application/json">[{"id":"R3M003","episode":"review0956","name":"Orange cloth at the sink · RGB background retouched","thumb":"media/material-studies/review0956/thumb.webp","atlas":{"geometry":"media/material-pairs/review0956/geometry.mp4","rgb":"media/material-pairs/review0956/rgb-52ac706f66.mp4"},"duration":2.7333333333333334,"fps":30},{"id":"review103","episode":"review103","name":"White rope","thumb":"media/material-studies/review103/thumb.webp","atlas":{"geometry":"media/material-pairs/review103/geometry.mp4","rgb":"media/material-pairs/review103/rgb.mp4"},"duration":2.5,"fps":30},{"id":"R3M048","episode":"review1064","name":"Striped bath towel","thumb":"media/material-studies/review1064/thumb.webp","atlas":{"geometry":"media/material-pairs/review1064/geometry.mp4","rgb":"media/material-pairs/review1064/rgb-741bd98a81.mp4"},"duration":2.5,"fps":30},{"id":"R3M017","episode":"R3M017","name":"Dark fabric beside a floral bag","thumb":"media/material-studies/R3M017/thumb.webp","atlas":{"geometry":"media/material-pairs/R3M017/geometry.mp4","rgb":"media/material-pairs/R3M017/rgb.mp4"},"duration":2.5,"fps":30},{"id":"R3M027","episode":"R3M027","name":"Fabric beside a window","thumb":"media/material-studies/R3M027/thumb.webp","atlas":{"geometry":"media/material-pairs/R3M027/geometry.mp4","rgb":"media/material-pairs/R3M027/rgb.mp4"},"duration":2.5,"fps":30},{"id":"R3M039","episode":"R3M039","name":"Red cloth on a workbench","thumb":"media/material-studies/R3M039/thumb.webp","atlas":{"geometry":"media/material-pairs/R3M039/geometry.mp4","rgb":"media/material-pairs/R3M039/rgb.mp4"},"duration":2.5,"fps":30},{"id":"R3M043","episode":"R3M043","name":"White fabric on a round table","thumb":"media/material-studies/R3M043/thumb.webp","atlas":{"geometry":"media/material-pairs/R3M043/geometry.mp4","rgb":"media/material-pairs/R3M043/rgb.mp4"},"duration":2.5,"fps":30},{"id":"R3M049","episode":"R3M049","name":"Olive fabric by a window","thumb":"media/material-studies/R3M049/thumb.webp","atlas":{"geometry":"media/material-pairs/R3M049/geometry.mp4","rgb":"media/material-pairs/R3M049/rgb.mp4"},"duration":2.5,"fps":30},{"id":"M045","episode":"M045","name":"Dark fabric on checks","thumb":"media/material-studies/M045/thumb.webp","atlas":{"geometry":"media/material-pairs/M045/geometry.mp4","rgb":"media/material-pairs/M045/rgb.mp4"},"duration":3.3,"fps":30}]</script>
+<div class="mat-screen" style="--split:50%">
+<div class="mat-atlas" role="group" aria-label="Synchronized rigid and soft-body comparison">
+<video data-track="rgb" aria-label="Rigid and soft-body comparison, generated RGB" muted playsinline preload="none" poster="media/material-pairs/review0956/rgb-52ac706f66.webp"></video>
+<video data-track="geometry" aria-label="Rigid and soft-body comparison, projected 3D" muted playsinline preload="none" poster="media/material-pairs/review0956/geometry.webp"></video>
+<div class="mat-grid">
+<figure class="mat-cell"><figcaption><strong>Rigid</strong></figcaption><span class="mat-line" aria-hidden="true"><i><svg width="26" height="13" viewBox="0 0 26 13"><path d="m9 2-5 4.5L9 11m8-9 5 4.5-5 4.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><input class="mat-reveal" type="range" min="0" max="100" step="1" value="50" aria-label="Rigid 3D and RGB divider"></figure>
+<figure class="mat-cell"><figcaption><strong>Soft body</strong></figcaption><span class="mat-line" aria-hidden="true"><i><svg width="26" height="13" viewBox="0 0 26 13"><path d="m9 2-5 4.5L9 11m8-9 5 4.5-5 4.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><input class="mat-reveal" type="range" min="0" max="100" step="1" value="50" aria-label="Soft body 3D and RGB divider"></figure>
+</div><div class="mat-transport media-toolbar"><button class="mat-play" type="button" aria-label="Play material comparison" aria-pressed="false">Play</button><output class="mat-clock">0.0 / 2.7 s</output><input class="mat-time" aria-label="Material comparison playback position" type="range" min="0" max="81" step="1" value="0"><button class="mat-full" type="button">Full screen</button></div></div>
+<div class="mat-controls"><strong class="mat-caption" aria-live="polite">Orange cloth at the sink · RGB background retouched</strong></div>
+<p class="mat-status" role="status" hidden></p>
+</div><div class="case-picker"><div class="case-count"><span>Material studies</span><span class="case-index">01 / 09</span><div aria-label="Browse material studies" class="rail-nav"><button aria-label="Scroll to earlier scenes" data-dir="-1" type="button">‹</button><button aria-label="Scroll to later scenes" data-dir="1" type="button">›</button></div></div><div aria-label="Select from material studies" class="choices" role="group"><button aria-pressed="true" class="choice" data-id="R3M003" type="button"><img alt="" width="512" height="288" loading="lazy" src="media/material-studies/review0956/thumb.webp"><span><small>01</small>Orange cloth at the sink</span></button>
+<button aria-pressed="false" class="choice" data-id="review103" type="button"><img alt="" width="512" height="288" loading="lazy" src="media/material-studies/review103/thumb.webp"><span><small>02</small>White rope</span></button>
+<button aria-pressed="false" class="choice" data-id="R3M048" type="button"><img alt="" width="512" height="288" loading="lazy" src="media/material-studies/review1064/thumb.webp"><span><small>03</small>Striped bath towel</span></button>
+
+
+
+<button aria-pressed="false" class="choice" data-id="R3M017" type="button"><img alt="" width="512" height="288" loading="lazy" src="media/material-studies/R3M017/thumb.webp"><span><small>04</small>Dark fabric beside a floral bag</span></button>
+
+<button aria-pressed="false" class="choice" data-id="R3M027" type="button"><img alt="" width="512" height="288" loading="lazy" src="media/material-studies/R3M027/thumb.webp"><span><small>05</small>Fabric beside a window</span></button>
+
+<button aria-pressed="false" class="choice" data-id="R3M039" type="button"><img alt="" width="512" height="288" loading="lazy" src="media/material-studies/R3M039/thumb.webp"><span><small>06</small>Red cloth on a workbench</span></button>
+
+<button aria-pressed="false" class="choice" data-id="R3M043" type="button"><img alt="" width="512" height="288" loading="lazy" src="media/material-studies/R3M043/thumb.webp"><span><small>07</small>White fabric on a round table</span></button>
+<button aria-pressed="false" class="choice" data-id="R3M049" type="button"><img alt="" width="512" height="288" loading="lazy" src="media/material-studies/R3M049/thumb.webp"><span><small>08</small>Olive fabric by a window</span></button>
+
+<button aria-pressed="false" class="choice" data-id="M045" type="button"><img alt="" width="512" height="288" loading="lazy" src="media/material-studies/M045/thumb.webp"><span><small>09</small>Dark fabric on checks</span></button></div></div>
+<noscript><p>Orange cloth at the sink · <a href="media/material-pairs/review0956/geometry.mp4">3D projections</a> · <a href="media/material-pairs/review0956/rgb-52ac706f66.mp4">Generated videos</a></p></noscript></div>
+</section>
+<section aria-labelledby="views-title" class="study editorial-section chapter" id="views"><header class="exhibit-heading"><span class="exhibit-label">Viewpoint editing</span><h2 id="views-title">One rehearsal.<span>Multiple viewpoints.</span></h2><p>The camera moves around the same rehearsed grasp. Hover over a scene to preview it, or tap to play.</p></header><div class="spread scene-exhibit"><div class="spread-media"><div class="roam-player">
+<div class="roam-frame">
+<video aria-label="Towel lifted from a laundry bin" class="roam-video" controls="" height="480" loop="" muted="" playsinline="" poster="media/roam/Move04.webp" preload="none" src="media/roam/Move04.mp4" width="832"><a href="media/roam/Move04.mp4">Watch the moving camera</a></video>
+<div class="transport roam-controls media-toolbar" hidden="">
+<button aria-label="Play moving camera" class="play" type="button">Play</button>
+<output class="media-clock">0:00</output><input aria-label="Camera playback position" class="time" max="1000" min="0" step="1" type="range" value="0"/>
+<button aria-label="Enter fullscreen" class="full" type="button">Full screen</button>
+</div></div>
+<div class="roam-bar">
+<div aria-live="polite" class="roam-caption"><strong class="case-name">Towel lifted from a laundry bin</strong></div>
+
+</div>
+</div></div><div class="case-picker"><div class="case-count"><span>Viewpoints</span><span class="case-index">01 / 07</span><div aria-label="Browse the scene list" class="rail-nav"><button aria-label="Scroll to earlier scenes" data-dir="-1" type="button">‹</button><button aria-label="Scroll to later scenes" data-dir="1" type="button">›</button></div></div><div aria-label="Choose camera scene" class="choices" role="group"><button aria-pressed="true" class="choice" data-scene="Move04" type="button"><img alt="" height="270" loading="lazy" src="media/roam/Move04.webp" width="480"/><span><small>01</small>Towel lifted from a laundry bin</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-scene="Move03" type="button"><img alt="" height="270" loading="lazy" src="media/roam/Move03.webp" width="480"/><span><small>02</small>White fabric lifted from a sofa</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-scene="Move01" type="button"><img alt="" height="270" loading="lazy" src="media/roam/Move01.webp" width="480"/><span><small>03</small>Cloth lifted from the workbench</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-scene="R3V022" type="button"><img alt="" height="270" loading="lazy" src="media/roam/R3V022-thumb.webp?v=e8d845c6b1" width="480"/><span><small>04</small>Blue cloth on a dark table</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-scene="R3V014" type="button"><img alt="" height="270" loading="lazy" src="media/roam/R3V014-thumb.webp?v=1273cea1ee" width="480"/><span><small>05</small>Light gray garment</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-scene="R3V012" type="button"><img alt="" height="270" loading="lazy" src="media/roam/R3V012-thumb.webp?v=723291d59c" width="480"/><span><small>06</small>Cloth by a window</span><i aria-hidden="true" class="indicator"></i></button><button aria-pressed="false" class="choice" data-scene="V39" type="button"><img alt="" height="270" loading="lazy" src="media/roam/V39-thumb.webp" width="480"/><span><small>07</small>Red equipment bag</span><i aria-hidden="true" class="indicator"></i></button></div></div></div></section>
+<section aria-labelledby="method-title" class="study editorial-section method-section chapter" id="method">
+<header class="method-heading">
+<span class="section-kicker">Method</span>
+<h2 id="method-title">Rehearse the interaction.<br/><span>Render the result.</span></h2>
+<p>Robot actions specify the gripper’s motion. An explicit 3D rehearsal predicts how the object responds, then passes the projected motion to the video model.</p>
+</header>
+<ol aria-label="RehearsalWorld pipeline" class="method-flow">
+<li>
+<span class="method-stage">Input</span>
+<h3>Observe the scene</h3>
+<p>Unproject one RGB-D frame into scene points. Use the commanded robot actions to drive the gripper.</p>
+<span class="method-output">Scene points + robot trajectory</span>
+</li>
+<li>
+<span class="method-stage">3D rehearsal</span>
+<h3>Refine point motion</h3>
+<p>A pretrained point-flow model predicts motion. Object grouping, grasp memory and structure refinement stabilize the interaction.</p>
+<span class="method-output">Refined 3D trajectories</span>
+</li>
+<li>
+<span class="method-stage">Projection</span>
+<h3>Build the render prior</h3>
+<p>Project the rehearsed object and robot into the target camera, accounting for visibility along the camera path.</p>
+<span class="method-output">Render-aligned prior</span>
+</li>
+<li>
+<span class="method-stage">2D generation</span>
+<h3>Generate future frames</h3>
+<p>Condition the video model on the rendered prior and use the observed RGB frame as the appearance reference.</p>
+<span class="method-output">Generated RGB video</span>
+</li>
+</ol>
+<div class="method-edits">
+<a href="#materials"><strong>Change the material</strong><span>Keep the observation and action fixed while editing the object’s response.</span></a>
+<a href="#views"><strong>Change the viewpoint</strong><span>Keep the rehearsed motion fixed and recompute the projection for a new camera path.</span></a>
+</div>
+<article aria-labelledby="refinement-title" class="rw-refine" id="refinement">
+<div class="rw-refine-copy">
+<p class="rw-refine-kicker">METHOD STUDY <span>/</span> 3D INTERACTION REHEARSAL</p>
+<h3 id="refinement-title">Preserving contact<br/><span>during a grasp.</span></h3>
+<p class="rw-refine-intro">The gripper rises in both predictions. In the raw point-flow forecast, the towel stays on the counter and background points drift. After refinement, the grasped part of the towel rises with the fingers.</p>
+<dl class="rw-refine-steps">
+<div><dt>Response-aware object grouping</dt><dd>Separates the moving object from the static background.</dd></div>
+<div><dt>Persistent grasp memory</dt><dd>Stores the contact points in the gripper’s frame at grasp onset.</dd></div>
+<div><dt>Contact structure refiner</dt><dd>Keeps these points attached and limits stretching between neighboring object points.</dd></div>
+</dl>
+</div>
+<figure class="rw-refine-figure">
+<div class="rw-refine-pair">
+<div><p><b>01</b> Original prediction</p><img alt="The gripper rises above the orange towel while the predicted towel points remain on the counter. Cyan trails mark background drift." decoding="async" height="630" loading="lazy" src="fig3-prior.webp" width="560"/></div>
+<div><p><b>02</b> After rehearsal</p><img alt="The orange towel follows the gripper. Blue trajectories rise from its previous position and the background points remain fixed." decoding="async" height="630" loading="lazy" src="fig3-refined.webp" width="560"/></div>
+</div>
+<figcaption><span class="rw-refine-fig-id">FIG. 3d</span><span class="rw-refine-key"><i></i>Object displacement</span><span class="rw-refine-key"><i></i>Background drift</span></figcaption>
+</figure>
+</article>
+
+</section>
+<section aria-labelledby="results-title" class="study editorial-section evaluation chapter" id="results">
+<div class="bench-heading"><p class="bench-kicker section-kicker">Benchmarks</p><h2 id="results-title">Quantitative evaluation</h2>
+<p>We measure grasp stability on 1,200 held-out DROID sequences and evaluate interaction video prediction on DROID and BEHAVIOR-1K.</p>
+</div>
+<div class="bench-grid">
+<article aria-labelledby="grasp-stability" class="bench-card">
+<header><p class="bench-dataset">DROID</p><h3 id="grasp-stability">Grasp stability</h3><p class="bench-description">Distance that grasped points drift relative to the gripper, in millimeters. Lower values indicate a more stable grasp.</p></header>
+<table aria-labelledby="grasp-stability"><thead><tr><th scope="col">Method</th><th scope="col"><abbr title="Deformable objects, lower is better">Def. ↓</abbr></th><th scope="col"><abbr title="Articulated objects, lower is better">Art. ↓</abbr></th><th scope="col"><abbr title="Rigid objects, lower is better">Rigid ↓</abbr></th></tr></thead><tbody>
+<tr class="own-method"><th scope="row">RehearsalWorld</th><td>18.2</td><td>10.5</td><td>12.1</td></tr><tr><th scope="row">PointWorld</th><td>112.5</td><td>49.1</td><td>76.1</td></tr><tr><th scope="row">+ Geom. correction</th><td>139.2</td><td>65.2</td><td>87.4</td></tr><tr><th scope="row">+ Rigid fitting</th><td>129.5</td><td>57.9</td><td>83.1</td></tr>
+</tbody></table>
+<footer><p>500 deformable, 200 articulated and 500 rigid sequences. Both correction variants use PointWorld. Relative to PointWorld, RehearsalWorld reduces mean gripper-relative offset by approximately 79–84% across these object categories.</p><a aria-label="Open Table 1 in the paper (PDF)" href="paper-tables.pdf">Table 1 <span>PDF</span></a></footer>
+</article>
+<article aria-labelledby="motion-error" class="bench-card">
+<header><p class="bench-dataset">DROID &amp; BEHAVIOR-1K</p><h3 id="motion-error">Motion error</h3><p class="bench-description">We compare the projected 2D trajectories and the reconstructed 3D motion with the reference sequences.</p></header>
+<table aria-labelledby="motion-error"><thead><tr><th scope="col">Method</th><th scope="col"><abbr title="2D trajectory error in pixels">Traj. ↓</abbr></th><th scope="col"><abbr title="Chamfer distance in millimeters">CD ↓</abbr></th><th scope="col"><abbr title="Centroid displacement error in millimeters">Centroid ↓</abbr></th></tr></thead><tbody>
+<tr class="own-method"><th scope="row">RehearsalWorld</th><td>8.12</td><td>61.2</td><td>38.0</td></tr><tr><th scope="row">PointWorld + RAVA</th><td>9.58</td><td>68.1</td><td>55.7</td></tr><tr><th scope="row">Ctrl-World</th><td>12.15</td><td>70.4</td><td>41.0</td></tr><tr><th scope="row">Kinema4D</th><td>12.02</td><td>65.8</td><td>57.6</td></tr><tr><th scope="row">TesserAct</th><td>26.79</td><td>92.5</td><td>104.2</td></tr><tr><th scope="row">Wan2.1-I2V</th><td>31.84</td><td>104.8</td><td>119.2</td></tr>
+</tbody></table>
+<footer><p>2D trajectory error in pixels. Chamfer distance (CD) and centroid displacement error in millimeters.</p><a aria-label="Open Table 2 in the paper (PDF)" href="paper-tables.pdf">Table 2 <span>PDF</span></a></footer>
+</article>
+<article aria-labelledby="visual-quality" class="bench-card">
+<header><p class="bench-dataset">DROID &amp; BEHAVIOR-1K</p><h3 id="visual-quality">Visual quality</h3><p class="bench-description">Frame similarity and video-level distribution distance between generated and reference videos.</p></header>
+<table aria-labelledby="visual-quality"><thead><tr><th scope="col">Method</th><th scope="col"><abbr title="Peak signal-to-noise ratio, in decibels">PSNR ↑</abbr></th><th scope="col"><abbr title="Structural similarity index">SSIM ↑</abbr></th><th scope="col"><abbr title="Fréchet Video Distance">FVD ↓</abbr></th></tr></thead><tbody>
+<tr class="own-method"><th scope="row">RehearsalWorld</th><td>23.92</td><td>0.865</td><td>149</td></tr><tr><th scope="row">PointWorld + RAVA</th><td>21.95</td><td>0.812</td><td>215</td></tr><tr><th scope="row">Ctrl-World</th><td>22.12</td><td>0.748</td><td>309</td></tr><tr><th scope="row">Kinema4D</th><td>19.31</td><td>0.793</td><td>260</td></tr><tr><th scope="row">TesserAct</th><td>16.07</td><td>0.754</td><td>435</td></tr><tr><th scope="row">Wan2.1-I2V</th><td>14.38</td><td>0.571</td><td>531</td></tr>
+</tbody></table>
+<footer><p>Higher PSNR (dB) and SSIM indicate greater frame similarity. Lower FVD indicates closer video distributions.</p><a aria-label="Open Table 2 in the paper (PDF)" href="paper-tables.pdf">Table 2 <span>PDF</span></a></footer>
+</article>
+</div>
+</section>
+<section aria-labelledby="examples-title" class="study closing-gallery chapter" id="examples">
+<div class="closing-title"><h2 id="examples-title">More interactions and viewpoints</h2><button class="closing-motion" hidden="" type="button">Pause gallery</button></div>
+<div class="closing-row">
+<ul aria-label="Generated interactions" class="closing-rail" id="closing-generation" tabindex="0">
+<li>
+<button aria-label="Play Striped bath towel" class="closing-card" data-name="Striped bath towel" type="button">
+<video aria-hidden="true" data-src="selected/G007/rgb.mp4" loop="" muted="" playsinline="" poster="selected/G007/thumb.webp" preload="none"></video>
+<span class="closing-card-name">Striped bath towel</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+<li>
+<button aria-label="Play Detergent carton" class="closing-card" data-name="Detergent carton" type="button">
+<video aria-hidden="true" data-src="selected/G048/rgb.mp4" loop="" muted="" playsinline="" poster="selected/G048/thumb.webp" preload="none"></video>
+<span class="closing-card-name">Detergent carton</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+<li>
+<button aria-label="Play Printed tote bag" class="closing-card" data-name="Printed tote bag" type="button">
+<video aria-hidden="true" data-src="selected/G039/rgb.mp4" loop="" muted="" playsinline="" poster="selected/G039/thumb.webp" preload="none"></video>
+<span class="closing-card-name">Printed tote bag</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+<li>
+<button aria-label="Play Clear storage bin" class="closing-card" data-name="Clear storage bin" type="button">
+<video aria-hidden="true" data-src="selected/G002/rgb.mp4" loop="" muted="" playsinline="" poster="selected/G002/thumb.webp" preload="none"></video>
+<span class="closing-card-name">Clear storage bin</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+<li>
+<button aria-label="Play Checked quilt" class="closing-card" data-name="Checked quilt" type="button">
+<video aria-hidden="true" data-src="selected/G012/rgb.mp4" loop="" muted="" playsinline="" poster="selected/G012/thumb.webp" preload="none"></video>
+<span class="closing-card-name">Checked quilt</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+<li>
+<button aria-label="Play Green sofa throw" class="closing-card" data-name="Green sofa throw" type="button">
+<video aria-hidden="true" data-src="selected/G046/rgb.mp4" loop="" muted="" playsinline="" poster="selected/G046/thumb.webp" preload="none"></video>
+<span class="closing-card-name">Green sofa throw</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+<li>
+<button aria-label="Play Black cylindrical container" class="closing-card" data-name="Black cylindrical container" type="button">
+<video aria-hidden="true" data-src="selected/G024/rgb.mp4" loop="" muted="" playsinline="" poster="selected/G024/thumb.webp" preload="none"></video>
+<span class="closing-card-name">Black cylindrical container</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+<li>
+<button aria-label="Play Cloth by a window" class="closing-card" data-name="Cloth by a window" type="button">
+<video aria-hidden="true" data-src="selected/G050/rgb.mp4" loop="" muted="" playsinline="" poster="selected/G050/thumb.webp" preload="none"></video>
+<span class="closing-card-name">Cloth by a window</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+</ul>
+</div>
+<div class="closing-row">
+<ul aria-label="Edited camera paths" class="closing-rail" id="closing-views" tabindex="0">
+<li>
+<button aria-label="Play Open tool drawer" class="closing-card" data-name="Open tool drawer" type="button">
+<video aria-hidden="true" data-src="media/roam/V35.mp4" loop="" muted="" playsinline="" poster="media/roam/V35-thumb.webp" preload="none"></video>
+<span class="closing-card-name">Open tool drawer</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+
+<li>
+<button aria-label="Play Detergent package" class="closing-card" data-name="Detergent package" type="button">
+<video aria-hidden="true" data-src="media/roam/V14.mp4" loop="" muted="" playsinline="" poster="media/roam/V14-thumb.webp" preload="none"></video>
+<span class="closing-card-name">Detergent package</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+<li>
+<button aria-label="Play Dark knit fabric" class="closing-card" data-name="Dark knit fabric" type="button">
+<video aria-hidden="true" data-src="media/roam/V07.mp4" loop="" muted="" playsinline="" poster="media/roam/V07-thumb.webp" preload="none"></video>
+<span class="closing-card-name">Dark knit fabric</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+<li>
+<button aria-label="Play Red equipment bag" class="closing-card" data-name="Red equipment bag" type="button">
+<video aria-hidden="true" data-src="media/roam/V39.mp4" loop="" muted="" playsinline="" poster="media/roam/V39-thumb.webp" preload="none"></video>
+<span class="closing-card-name">Red equipment bag</span><span aria-hidden="true" class="closing-card-control">▶</span>
+</button>
+</li>
+</ul>
+</div>
+</section>
+</main><footer class="end"><a href="#top">RehearsalWorld</a><a href="#top">Back to top</a></footer></body></html>

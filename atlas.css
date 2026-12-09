@@ -1,0 +1,47 @@
+/* The overview is a reading spread between the montage and the film. */
+.research-overview{
+  width:min(88%,1440px);margin:0 auto;padding:clamp(64px,7vw,118px) 0 clamp(46px,5vw,80px);
+  color:#f3f5f9;font-family:SiteInter,Arial,sans-serif;scroll-margin-top:20px
+}
+.index-label{display:block;color:#a9b5c9;font-size:.82rem;font-weight:650;letter-spacing:.17em;text-transform:uppercase}
+.research-overview h2{font:590 clamp(2.15rem,4.1vw,4.55rem)/1.04 SiteInter,Arial,sans-serif;letter-spacing:-.063em;margin:.66em 0 1.05em}
+.research-overview h2 span{color:#929cac}
+.overview-columns{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(50px,8vw,145px);align-items:start}
+.overview-copy p{color:#b7bfcb;line-height:1.6;font-size:clamp(1rem,1.19vw,1.22rem);max-width:46ch;letter-spacing:-.015em;margin:0 0 1em}
+.overview-copy p:first-child{color:#dce1e9}
+.overview-index{border-top:1px solid #343b46}
+.overview-index a{display:grid;grid-template-columns:minmax(112px,.64fr) minmax(0,1fr) 7px;gap:18px;align-items:center;padding:clamp(14px,1.65vw,26px) 14px;border-bottom:1px solid #2e333c;color:inherit;text-decoration:none;transition:background-color .18s}
+.overview-index a:first-child{background:#1a1e26}
+.overview-index a:hover,.overview-index a:focus-visible{background:#232a36;color:#fff}
+.overview-index strong{font-size:clamp(.95rem,1.25vw,1.28rem);line-height:1.22;letter-spacing:-.025em;font-weight:590}
+.overview-index span{color:#acb5c4;font-size:clamp(.92rem,1.02vw,1.08rem);line-height:1.42}
+.overview-index i{width:6px;height:6px;border-top:1px solid #aeb9ca;border-right:1px solid #aeb9ca;transform:rotate(45deg)}
+.study.feature-film{margin-top:0}
+.feature-film header,.feature-film figure{width:min(100%,1050px);margin-inline:auto}
+.feature-film header{margin-bottom:22px}
+.feature-film header h2{font:590 clamp(1.8rem,3.05vw,3.45rem)/1.1 SiteInter,Arial,sans-serif;letter-spacing:-.055em;margin:.45em 0 0;color:#eef1f8}
+.feature-film figure{margin-block:0}
+.feature-film .project-film{max-width:none;border-radius:13px}
+.feature-film figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 14px;color:#aab3c2;padding-top:12px;font-size:.9rem;line-height:1.45}
+.feature-film figcaption b{color:#e4e8f0;font-weight:570}
+.editorial-section .study-heading h2{font-size:clamp(2rem,2.95vw,3.45rem);letter-spacing:-.047em;line-height:1.08;margin-top:1rem;margin-bottom:1.15rem}
+.editorial-section .study-heading h2 .heading-stem{display:block;color:#b8c4d8}
+#materials .heading-stem{color:#d4c4b3}
+#views .heading-stem{color:#b1ccc9}
+.editorial-section .study-heading p{color:#b5bdca;line-height:1.6}
+.editorial-section .case-index,.case-picker .choice small{font-variant-numeric:tabular-nums}
+.editorial-section .case-picker .choice small{font:500 .76rem/1.4 ui-monospace,monospace;color:#95a3b8;min-width:2ch}
+.editorial-section .case-picker .choice[aria-pressed=true] small{color:rgb(var(--tint))}
+.editorial-section .stage .divider{box-shadow:0 0 6px #d0e5ff99}
+@media(max-width:760px){
+ .research-overview{width:calc(100% - 40px);padding:52px 0 34px}
+ .research-overview h2{font-size:clamp(2rem,7.4vw,3.5rem);margin-bottom:26px}
+ .overview-columns{grid-template-columns:1fr;gap:16px}
+ .overview-index a{grid-template-columns:minmax(88px,.7fr) minmax(0,1fr) 5px;gap:10px;padding:12px 8px}
+ .feature-film header{margin-bottom:15px}.feature-film .project-film{border-radius:8px}
+ .editorial-section .study-heading h2{font-size:clamp(1.85rem,6.5vw,2.7rem);margin:.5rem 0 .7rem}
+ .editorial-section .study-heading h2 .heading-stem{display:inline}
+}
+.research-overview nav.overview-index{display:block;min-width:0;text-transform:none;letter-spacing:normal;font-family:SiteInter,Arial,sans-serif}
+.research-overview .overview-index a{white-space:normal}
+.editorial-section .case-picker .choice small{font-family:ui-monospace,Consolas,SiteInter,Arial,sans-serif}

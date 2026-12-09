@@ -1,0 +1,100 @@
+/* Project sections share one inset and scale. No change to image framing,
+   source selection, interaction layers, or the hero. */
+.study.editorial-section {
+  --paper: #f2f3f6;
+  --body-ink: #b9bec8;
+  --meta-ink: #a0a8b6;
+  --tint: 177, 197, 245;
+  scroll-margin-top: 18px;
+}
+.study.editorial-section#overview {
+  --tint: 202, 209, 231;
+  margin-top: clamp(27px, 3.5vw, 64px);
+}
+.study.editorial-section#materials { --tint: 224, 196, 161; }
+.study.editorial-section#views { --tint: 162, 211, 205; }
+.study.editorial-section#results { --tint: 185, 199, 228; }
+.editorial-section .spread { column-gap: clamp(30px, 4.2vw, 76px); }
+.editorial-section .section-kicker {
+  gap: .65em;
+  color: rgb(var(--tint));
+  font: 650 clamp(13px, 1.02vw, 16px)/1.3 SiteInter, Arial, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.editorial-section .section-kicker::before {
+  width: 1.5em;
+  height: 2px;
+  border-radius: 3px;
+  background: rgb(var(--tint));
+  opacity: .85;
+}
+.editorial-section .study-heading h2, .editorial-section .bench-heading h2 {
+  margin: .85rem 0 1rem;
+  color: var(--paper);
+  font: 615 clamp(32px, 3.3vw, 57px)/1.04 SiteInter, Arial, sans-serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.editorial-section .study-heading p, .editorial-section .bench-heading>p:last-child {
+  color: var(--body-ink);
+  font-size: clamp(15px, 1.08vw, 18px);
+  line-height: 1.57;
+}
+.editorial-section .case-count {
+  color: var(--meta-ink);
+  font-size: 11px;
+  letter-spacing: .11em;
+  padding-block-end: 8px;
+}
+.editorial-section .case-index { color: #adb6c6; letter-spacing: .045em; }
+.editorial-section .case-picker .choices {
+  border-color: #ffffff21;
+  scrollbar-color: #545964 transparent;
+}
+.editorial-section .case-picker .choice { border-bottom-color: #ffffff12; }
+.editorial-section .case-picker .choice[aria-pressed=true] {
+  border-radius: 6px;
+  background: rgba(var(--tint), .105);
+  border-bottom-color: transparent;
+}
+.editorial-section .case-picker .choice:hover { background-color: #ffffff0e; }
+.editorial-section .case-picker .choice[aria-pressed=true] .indicator { background-color: rgb(var(--tint)); }
+.editorial-section .case-picker .choice small,
+.editorial-section .experiment-controls .caseid { color: #a3adbd; }
+.editorial-section .spread-media .project-film, .editorial-section .spread-media .stage,
+.editorial-section .spread-media .roam-frame { border-radius: 13px; border-color: #ffffff26; }
+.editorial-section .stage-titles span { background: #0d1015dc; }
+.editorial-section .film-caption, .editorial-section .roam-size { color: #aeb7c4; }
+.editorial-section .bench-heading { margin-bottom: clamp(24px, 2.7vw, 40px); }
+.editorial-section .bench-card {
+  border-color: #3a4352;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #232a36, #1a202a 75%);
+}
+.editorial-section .bench-card .bench-dataset { color: #b7c7e1; }
+.editorial-section .bench-card .own-method { background: #2c3e57; }
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .editorial-section .spread { column-gap: 24px; }
+}
+@media (max-width: 700px) {
+  .editorial-section .spread { gap: 20px; }
+  .editorial-section .section-kicker { font-size: 12px; }
+  .editorial-section .study-heading h2, .editorial-section .bench-heading h2 {
+    margin: .65rem 0 .7rem;
+    font-size: clamp(29px, 7.5vw, 40px);
+    letter-spacing: -.045em;
+    text-wrap: pretty;
+  }
+  .editorial-section .spread-media .project-film, .editorial-section .spread-media .stage,
+  .editorial-section .spread-media .roam-frame { border-radius: 9px; }
+  .editorial-section .spread-media .experiment-controls { gap: 7px 12px; }
+  .editorial-section .bench-heading { margin-bottom: 22px; }
+  .editorial-section .bench-card { border-radius: 11px; }
+}
+
+/* The poster uses the responsive title scrim. The film carries its own scrim
+   underneath its moving seam. Letterboxing stays transparent over the poster. */
+.gallery > .shade { z-index: 1; }
+.gallery > video { z-index: 2; background: transparent; }

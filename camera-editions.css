@@ -1,0 +1,37 @@
+.vg-arcs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .9rem;
+  margin: .7rem 0 0;
+  color: var(--editor-body);
+  font: 500 .88rem/1.4 SiteInter, Arial, sans-serif;
+}
+.vg-arcs[hidden], .vg-arc-controls[hidden], .vg-arcs [role="status"]:empty { display: none; }
+.vg-arc-controls { display: flex; gap: .35rem; }
+.vg-arc-controls button {
+  border: 1px solid var(--editor-line);
+  border-radius: 999px;
+  padding: .43rem .8rem;
+  color: var(--editor-body);
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+.vg-arc-controls button[aria-pressed="true"] { color: #244b46; background: #dceae8; border-color: #73948e; }
+.vg-arcs a { color: #345f5a; text-underline-offset: .2em; }
+.vg-arcs [role="status"] { flex-basis: 100%; }
+.vg-wide {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  z-index: 4;
+  padding: .4rem .6rem;
+  border: 1px solid #eff4ff77;
+  border-radius: 999px;
+  background: #10151bdf;
+  color: white;
+  font: 550 .77rem/1.2 SiteInter, Arial, sans-serif;
+  cursor: pointer;
+}
+.vg-wide:focus-visible, .vg-arcs :focus-visible { outline: 3px solid #72a9bd; outline-offset: 2px; }
