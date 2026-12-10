@@ -48,7 +48,6 @@
 #overview .overview-copy strong, #project-film .io-plate strong { color: var(--editor-ink); }
 #overview .section-index, #overview .section-index a { border-color: var(--editor-line); }
 #overview .section-index a { color: var(--editor-ink); }
-#overview .section-index a:first-child { background: #edf1f6; }
 #overview .section-index a:is(:hover,:focus-visible) { background: #e1eaf2; }
 #overview .section-index span, #project-film .io-plate small { color: var(--editor-body); }
 #overview .section-index i { border-color: #698097; }

@@ -40,7 +40,6 @@
 #overview .overview-copy{max-width:54ch}
 #overview .section-index{display:block;min-width:0;border-top:1px solid #37404c;letter-spacing:0}
 .section-index a{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr) 8px;align-items:center;gap:clamp(14px,1.3vw,22px);padding:clamp(15px,1.65vw,28px) clamp(9px,1vw,17px);border-bottom:1px solid #2c333d;color:#e4eaf4}
-.section-index a:first-child{background:#181d25}
 .section-index a:hover,.section-index a:focus-visible{background:#202834}
 .section-index b{font:590 clamp(1.04rem,1.37vw,1.5rem)/1.25 SiteInter,Arial,sans-serif;letter-spacing:-.03em}
 .section-index span{font:430 clamp(.97rem,1.13vw,1.21rem)/1.4 SiteInter,Arial,sans-serif;color:#afbacb}
