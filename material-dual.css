@@ -15,7 +15,7 @@
 #materials .mat-view video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; }
 #materials .mat-view [data-track=geometry] { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
 #materials .mat-line { position: absolute; z-index: 1; inset-block: 0; left: var(--split); transform: translateX(-50%); width: 5px; background: #f6fffb; border-inline: 1px solid #b5ffde; box-shadow: 0 0 4px 1px #54f7ca, 0 0 13px 2px #54f7cacc, 0 0 22px #0f584899; pointer-events: none; }
-#materials .mat-line i { position: absolute; left: 50%; top: 63%; transform: translate(-50%, -50%);
+#materials .mat-line i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   display: grid; place-items: center; width: 36px; height: 27px; border: 1px solid #c6fef0; border-radius: 24px;
   box-shadow: 0 0 9px #6dffe099, 0 2px 7px #16382d66; background: #e8fff7; color: #19493d; }
 #materials .mat-reveal { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
